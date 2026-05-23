@@ -79,7 +79,9 @@ export function PageHeader({
               ]
             : [
                 'bg-transparent backdrop-blur-0 backdrop-saturate-100',
-                'border-b border-transparent',
+                // Faint bronze hairline at rest so the header still reads
+                // as a separate region from the content below
+                'border-b border-[color:var(--bronze-200)]/40 dark:border-[color:var(--bronze-800)]/40',
                 'shadow-none',
               ],
           className,
