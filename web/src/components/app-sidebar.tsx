@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   ArrowLeftRight,
+  Repeat,
   Wallet,
   Target,
   Settings2,
@@ -33,6 +34,7 @@ const navGroups = [
     items: [
       { href: "/app", label: "Dashboard", icon: LayoutDashboard },
       { href: "/app/transactions", label: "Transactions", icon: ArrowLeftRight },
+      { href: "/app/recurring", label: "Recurring", icon: Repeat },
       { href: "/app/accounts", label: "Accounts", icon: Wallet },
       { href: "/app/budgets", label: "Budgets", icon: Target },
     ],
