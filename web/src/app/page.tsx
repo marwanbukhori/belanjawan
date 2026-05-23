@@ -1,7 +1,8 @@
-export default function Home() {
-  return (
-    <main className="min-h-dvh flex items-center justify-center">
-      <h1 className="text-2xl font-semibold">Belanjawan</h1>
-    </main>
-  );
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+
+export default async function RootPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  redirect(user ? '/app' : '/auth/sign-in');
 }
