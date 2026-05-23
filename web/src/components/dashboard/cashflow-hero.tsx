@@ -30,7 +30,7 @@ export function CashflowHero({
     : null;
 
   return (
-    <div className="rounded-3xl bg-surface-soft p-8 md:p-12 space-y-8 transition-shadow duration-300 hover:shadow-[0_2px_12px_rgba(28,22,16,0.05)]">
+    <div className="rounded-3xl bg-surface-soft p-6 md:p-10 space-y-5 md:space-y-6 transition-shadow duration-300 hover:shadow-[0_2px_12px_rgba(28,22,16,0.05)]">
       <div>
         <p className="text-sm text-muted-foreground">{monthLabel}</p>
         <div className="mt-2 flex items-end gap-3">

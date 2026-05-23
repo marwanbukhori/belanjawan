@@ -69,23 +69,33 @@ export default async function DashboardPage() {
         }
       />
 
-      <div className="px-4 md:px-6 py-8 md:py-16 space-y-16 md:space-y-24">
+      <div className="px-4 md:px-6 py-6 md:py-12 space-y-16 md:space-y-24">
 
-        {/* 1 — Cashflow status */}
+        {/* SECTION 1 — Above the fold: Cashflow status + Quick actions */}
         <section>
           <SectionHeader
             title="Cashflow."
             subtitle={`Your money flow for ${monthYearLabel}.`}
           />
+
           <CashflowHero
             incomeCents={stats.month_income_cents}
             expenseCents={stats.month_expense_cents}
             monthLabel={monthLabel}
             nextIncome={nextIncome}
           />
+
+          {/* Quick actions live in the same section so the first viewport
+              answers both "how am I doing?" and "what can I do next?" */}
+          <div className="mt-6 md:mt-8">
+            <h3 className="mb-4 text-sm font-medium text-muted-foreground">
+              Quick actions
+            </h3>
+            <QuickActions />
+          </div>
         </section>
 
-        {/* 2 — Where it goes */}
+        {/* SECTION 2 — Where it goes */}
         <section>
           <SectionHeader
             title="Where it goes."
@@ -95,7 +105,7 @@ export default async function DashboardPage() {
           <SpendingByCategory data={breakdown} />
         </section>
 
-        {/* 3 — Savings */}
+        {/* SECTION 3 — Savings */}
         <section>
           <SectionHeader title="Savings." subtitle="What's left after spending." />
           <SavingsSummary
@@ -106,13 +116,7 @@ export default async function DashboardPage() {
           />
         </section>
 
-        {/* 4 — Quick actions */}
-        <section>
-          <SectionHeader title="Quick actions." subtitle="Set up your workflow." />
-          <QuickActions />
-        </section>
-
-        {/* 5 — Insights */}
+        {/* SECTION 4 — Insights (deeper analytics, intentionally lower) */}
         <section>
           <SectionHeader title="Insights." subtitle="Last 6 months." />
           <div className="grid gap-4 md:gap-6 lg:grid-cols-3 min-w-0">
@@ -125,7 +129,7 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        {/* 6 — Recent activity */}
+        {/* SECTION 5 — Recent activity */}
         <section>
           <SectionHeader
             title="Recent activity."
