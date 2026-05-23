@@ -27,7 +27,7 @@ export default async function DashboardPage() {
   return (
     <main>
       <PageHeader
-        title="Dashboard"
+        title="Belanjawan."
         actions={
           <>
             <Button
