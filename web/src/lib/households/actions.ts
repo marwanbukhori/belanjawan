@@ -42,7 +42,7 @@ export async function createHouseholdAction(formData: FormData) {
     .update({ default_household_id: household.id })
     .eq('id', user.id);
 
-  redirect('/app');
+  redirect('/onboarding/setup/salary');
 }
 
 export async function joinHouseholdAction(formData: FormData) {
