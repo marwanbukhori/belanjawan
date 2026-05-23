@@ -40,7 +40,7 @@ export default async function DashboardPage() {
               asChild
               variant="outline"
               size="icon"
-              className="md:hidden shadow-elev-1 hover:shadow-elev-2 transition-shadow"
+              className="md:hidden rounded-full shadow-elev-1 hover:shadow-elev-2 transition-shadow"
               aria-label="Snap a receipt"
             >
               <Link href="/app/receipts/new"><Camera className="size-4" /></Link>
@@ -48,20 +48,20 @@ export default async function DashboardPage() {
             <Button
               asChild
               variant="outline"
-              className="hidden md:inline-flex shadow-elev-1 hover:shadow-elev-2 transition-shadow"
+              className="hidden md:inline-flex rounded-full shadow-elev-1 hover:shadow-elev-2 transition-shadow"
             >
               <Link href="/app/receipts/new"><Camera className="size-4 mr-2" /> Snap</Link>
             </Button>
             <Button
               asChild
               size="sm"
-              className="md:hidden shadow-bronze hover:shadow-elev-3 hover:-translate-y-0.5 transition-all"
+              className="md:hidden rounded-full hover:shadow-elev-2 transition-shadow"
             >
               <Link href="/app/transactions/new">Add</Link>
             </Button>
             <Button
               asChild
-              className="hidden md:inline-flex shadow-bronze hover:shadow-elev-3 hover:-translate-y-0.5 transition-all"
+              className="hidden md:inline-flex rounded-full hover:shadow-elev-2 transition-shadow"
             >
               <Link href="/app/transactions/new">Add transaction</Link>
             </Button>
@@ -69,11 +69,14 @@ export default async function DashboardPage() {
         }
       />
 
-      <div className="px-4 md:px-6 py-6 md:py-8 space-y-10 md:space-y-12">
+      <div className="px-4 md:px-6 py-8 md:py-16 space-y-16 md:space-y-24">
 
-        {/* 1 — Cashflow status (the "am I OK?" hero) */}
+        {/* 1 — Cashflow status */}
         <section>
-          <SectionHeader title="Cashflow" hint={`Your money flow for ${monthYearLabel}`} />
+          <SectionHeader
+            title="Cashflow."
+            subtitle={`Your money flow for ${monthYearLabel}.`}
+          />
           <CashflowHero
             incomeCents={stats.month_income_cents}
             expenseCents={stats.month_expense_cents}
@@ -82,26 +85,19 @@ export default async function DashboardPage() {
           />
         </section>
 
-        {/* 2 — Where it goes (top spending categories) */}
+        {/* 2 — Where it goes */}
         <section>
           <SectionHeader
-            title="Where it goes"
-            hint="Top categories this month"
-            actions={
-              <Link
-                href="/app/transactions"
-                className="text-xs font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
-              >
-                See all transactions
-              </Link>
-            }
+            title="Where it goes."
+            subtitle="Top categories this month."
+            link={{ href: '/app/transactions', label: 'See all transactions' }}
           />
           <SpendingByCategory data={breakdown} />
         </section>
 
         {/* 3 — Savings */}
         <section>
-          <SectionHeader title="Savings" hint="What's left after spending" />
+          <SectionHeader title="Savings." subtitle="What's left after spending." />
           <SavingsSummary
             totalBalanceCents={stats.total_balance_cents}
             accountCount={stats.account_count}
@@ -112,18 +108,18 @@ export default async function DashboardPage() {
 
         {/* 4 — Quick actions */}
         <section>
-          <SectionHeader title="Quick actions" hint="Set up your workflow" />
+          <SectionHeader title="Quick actions." subtitle="Set up your workflow." />
           <QuickActions />
         </section>
 
-        {/* 5 — Insights (deeper analytics, less urgent) */}
+        {/* 5 — Insights */}
         <section>
-          <SectionHeader title="Insights" hint="Last 6 months" />
-          <div className="grid gap-4 lg:grid-cols-3 min-w-0">
-            <div className="min-w-0 lg:col-span-2">
+          <SectionHeader title="Insights." subtitle="Last 6 months." />
+          <div className="grid gap-4 md:gap-6 lg:grid-cols-3 min-w-0">
+            <div className="min-w-0 lg:col-span-2 rounded-3xl bg-surface-soft overflow-hidden">
               <CashflowChart data={cashflow} />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 rounded-3xl bg-surface-soft overflow-hidden">
               <CategoryDonut data={breakdown} monthLabel={monthYearLabel} />
             </div>
           </div>
@@ -132,17 +128,12 @@ export default async function DashboardPage() {
         {/* 6 — Recent activity */}
         <section>
           <SectionHeader
-            title="Recent activity"
-            actions={
-              <Link
-                href="/app/transactions"
-                className="text-xs font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
-              >
-                See all
-              </Link>
-            }
+            title="Recent activity."
+            link={{ href: '/app/transactions', label: 'See all' }}
           />
-          <RecentTransactionsCard />
+          <div className="rounded-3xl bg-surface-soft overflow-hidden">
+            <RecentTransactionsCard />
+          </div>
         </section>
 
       </div>

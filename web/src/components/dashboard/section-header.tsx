@@ -1,37 +1,34 @@
 import { type ReactNode } from 'react';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-/**
- * Reusable dashboard section header.
- * - Small uppercase eyebrow label (bronze-toned)
- * - Optional right-aligned actions / "see all" link
- * - Subtle bronze hairline divider below
- */
 export function SectionHeader({
   title,
-  hint,
-  actions,
+  subtitle,
+  link,
   className,
 }: {
   title: ReactNode;
-  hint?: ReactNode;
-  actions?: ReactNode;
+  subtitle?: ReactNode;
+  link?: { href: string; label: string };
   className?: string;
 }) {
   return (
-    <div className={cn('mb-4', className)}>
-      <div className="flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--bronze-600)] dark:text-[color:var(--bronze-300)]">
-            {title}
-          </p>
-          {hint && (
-            <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
-          )}
-        </div>
-        {actions && <div className="shrink-0">{actions}</div>}
-      </div>
-      <div className="mt-3 h-px w-full bg-gradient-to-r from-[color:var(--bronze-200)]/80 via-[color:var(--bronze-200)]/30 to-transparent dark:from-[color:var(--bronze-800)]/80 dark:via-[color:var(--bronze-800)]/30 dark:to-transparent" />
+    <div className={cn('mb-6 md:mb-8', className)}>
+      <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.035em] text-foreground">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-2 text-base md:text-lg text-muted-foreground">{subtitle}</p>
+      )}
+      {link && (
+        <Link
+          href={link.href}
+          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
+        >
+          {link.label} <span aria-hidden>›</span>
+        </Link>
+      )}
     </div>
   );
 }
