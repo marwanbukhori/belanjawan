@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   getDashboardStats,
   getMonthlyCashflow,
@@ -5,6 +6,7 @@ import {
   getNextIncome,
 } from '@/lib/dashboard/queries';
 import { getCurrentHousehold } from '@/lib/households/queries';
+import { createClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/shell/page-header';
 import { SectionHeader } from '@/components/dashboard/section-header';
 import { SectionDivider } from '@/components/dashboard/section-divider';
@@ -18,7 +20,22 @@ import { RecentTransactionsCard } from '@/components/dashboard/recent-transactio
 
 export const dynamic = 'force-dynamic';
 
+function computeInitials(displayName: string | null | undefined, email: string | null | undefined): string {
+  const source = displayName?.trim() || email?.split('@')[0] || '';
+  const parts = source.split(/[\s._-]+/).filter(Boolean);
+  const first = parts[0]?.[0] ?? '';
+  const second = parts[1]?.[0] ?? '';
+  const joined = (first + second).toUpperCase();
+  return joined || (email?.[0] ?? '?').toUpperCase();
+}
+
 export default async function DashboardPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user
+    ? await supabase.from('profiles').select('display_name').eq('id', user.id).single()
+    : { data: null };
+
   const [stats, cashflow, breakdown, nextIncome, household] = await Promise.all([
     getDashboardStats(),
     getMonthlyCashflow(6),
@@ -36,11 +53,30 @@ export default async function DashboardPage() {
     month: 'short',
   });
 
+  const initials = computeInitials(profile?.display_name, user?.email);
+  const householdLabel = household?.name ?? 'Household';
+
   return (
     <main>
       <PageHeader
-        title={household?.name ?? 'Household'}
-        subtitle={dateLabel}
+        title="Belanjawan."
+        actions={
+          <Link
+            href="/app/settings"
+            className="flex items-center gap-2.5 rounded-full pl-3 pr-1 py-1 transition-colors hover:bg-[color:var(--bronze-100)]/50 dark:hover:bg-[color:var(--bronze-500)]/10"
+          >
+            <div className="text-right min-w-0 leading-tight">
+              <p className="text-[13px] font-medium truncate">{householdLabel}</p>
+              <p className="text-[11px] text-muted-foreground truncate">{dateLabel}</p>
+            </div>
+            <span
+              aria-hidden
+              className="flex size-9 items-center justify-center rounded-full bg-[color:var(--bronze-500)] text-white text-xs font-semibold ring-1 ring-[color:var(--bronze-300)]/40 shadow-[0_4px_12px_-4px_rgba(163,133,102,0.45)]"
+            >
+              {initials}
+            </span>
+          </Link>
+        }
       />
 
       <div className="px-6 md:px-10 py-6 md:py-12 space-y-12 md:space-y-16">
