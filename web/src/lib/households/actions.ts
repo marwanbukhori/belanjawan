@@ -44,3 +44,46 @@ export async function createHouseholdAction(formData: FormData) {
 
   redirect('/app');
 }
+
+export async function joinHouseholdAction(formData: FormData) {
+  const token = String(formData.get('token') ?? '').trim();
+  if (!token) return { error: 'Invite token required.' };
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/auth/sign-in');
+
+  // 1. look up the invite (RLS allows reading unused, unexpired invites by anyone)
+  const { data: invite, error: iErr } = await supabase
+    .from('household_invites')
+    .select('token, household_id, role, expires_at, used_at')
+    .eq('token', token)
+    .maybeSingle();
+
+  if (iErr) return { error: iErr.message };
+  if (!invite) return { error: 'Invite not found or expired.' };
+  if (invite.used_at) return { error: 'Invite already used.' };
+  if (new Date(invite.expires_at) <= new Date()) return { error: 'Invite expired.' };
+
+  // 2. add member
+  const { error: mErr } = await supabase.from('household_members').insert({
+    household_id: invite.household_id,
+    user_id: user.id,
+    role: invite.role,
+  });
+  if (mErr) return { error: mErr.message };
+
+  // 3. mark invite used
+  await supabase
+    .from('household_invites')
+    .update({ used_at: new Date().toISOString(), used_by: user.id })
+    .eq('token', token);
+
+  // 4. set as default household
+  await supabase
+    .from('profiles')
+    .update({ default_household_id: invite.household_id })
+    .eq('id', user.id);
+
+  redirect('/app');
+}
