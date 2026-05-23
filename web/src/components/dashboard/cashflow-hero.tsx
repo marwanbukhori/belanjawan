@@ -14,11 +14,13 @@ export function CashflowHero({
   incomeCents,
   expenseCents,
   monthLabel,
+  monthYearLabel,
   nextIncome,
 }: {
   incomeCents: number;
   expenseCents: number;
   monthLabel: string;
+  monthYearLabel: string;
   nextIncome: { amount_cents: number; description: string; occurs_on: string; days_until: number } | null;
 }) {
   const netCents = incomeCents - expenseCents;
@@ -31,8 +33,19 @@ export function CashflowHero({
 
   return (
     <div className="rounded-3xl bg-surface-soft p-6 md:p-10 space-y-5 md:space-y-6 transition-shadow duration-300 hover:shadow-[0_2px_12px_rgba(28,22,16,0.05)]">
+      {/* Internal section title (moved from external SectionHeader so the
+          card itself feels like the first thing on the page) */}
       <div>
-        <p className="text-sm text-muted-foreground">{monthLabel}</p>
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-foreground">
+          Cashflow.
+        </h2>
+        <p className="mt-1 text-sm md:text-base text-muted-foreground">
+          Your money flow for {monthYearLabel}.
+        </p>
+      </div>
+
+      <div>
+        <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground">{monthLabel}</p>
         <div className="mt-2 flex items-end gap-3">
           <p className={cn(
             'text-5xl md:text-7xl font-semibold leading-none tabular-nums tracking-[-0.035em]',

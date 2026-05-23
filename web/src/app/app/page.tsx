@@ -7,9 +7,18 @@ import {
   getCategoryBreakdown,
   getNextIncome,
 } from '@/lib/dashboard/queries';
+import { createClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/shell/page-header';
 import { SectionHeader } from '@/components/dashboard/section-header';
 import { SectionDivider } from '@/components/dashboard/section-divider';
+
+function greetingFor(now: Date): string {
+  const h = now.getHours();
+  if (h < 5) return 'Good night';
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
 import { CashflowHero } from '@/components/dashboard/cashflow-hero';
 import { SpendingByCategory } from '@/components/dashboard/spending-by-category';
 import { SavingsSummary } from '@/components/dashboard/savings-summary';
@@ -21,6 +30,12 @@ import { RecentTransactionsCard } from '@/components/dashboard/recent-transactio
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user
+    ? await supabase.from('profiles').select('display_name').eq('id', user.id).single()
+    : { data: null };
+
   const [stats, cashflow, breakdown, nextIncome] = await Promise.all([
     getDashboardStats(),
     getMonthlyCashflow(6),
@@ -28,13 +43,17 @@ export default async function DashboardPage() {
     getNextIncome(),
   ]);
 
-  const monthLabel = new Date().toLocaleString('en-MY', { month: 'long' });
-  const monthYearLabel = new Date().toLocaleString('en-MY', { month: 'long', year: 'numeric' });
+  const now = new Date();
+  const firstName = (profile?.display_name ?? user?.email?.split('@')[0] ?? 'there').split(' ')[0];
+  const greeting = `${greetingFor(now)}, ${firstName}.`;
+
+  const monthLabel = now.toLocaleString('en-MY', { month: 'long' });
+  const monthYearLabel = now.toLocaleString('en-MY', { month: 'long', year: 'numeric' });
 
   return (
     <main>
       <PageHeader
-        title="Belanjawan."
+        title={greeting}
         actions={
           <>
             <Button
@@ -74,15 +93,11 @@ export default async function DashboardPage() {
 
         {/* SECTION 1 — Above the fold: Cashflow status + Quick actions */}
         <section>
-          <SectionHeader
-            title="Cashflow."
-            subtitle={`Your money flow for ${monthYearLabel}.`}
-          />
-
           <CashflowHero
             incomeCents={stats.month_income_cents}
             expenseCents={stats.month_expense_cents}
             monthLabel={monthLabel}
+            monthYearLabel={monthYearLabel}
             nextIncome={nextIncome}
           />
 
