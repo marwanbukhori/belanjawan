@@ -47,3 +47,8 @@ supabase/.temp
 # Misc
 *.tsbuildinfo
 next-env.d.ts
+.supabase-prod-secret
+
+# Local Netlify folder
+.netlify
+web/deno.lock
