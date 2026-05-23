@@ -4,6 +4,7 @@ import {
   getCategoryBreakdown,
   getNextIncome,
 } from '@/lib/dashboard/queries';
+import { createClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/shell/page-header';
 import { SectionHeader } from '@/components/dashboard/section-header';
 import { SectionDivider } from '@/components/dashboard/section-divider';
@@ -17,7 +18,22 @@ import { RecentTransactionsCard } from '@/components/dashboard/recent-transactio
 
 export const dynamic = 'force-dynamic';
 
+function computeInitials(displayName: string | null | undefined, email: string | null | undefined): string {
+  const source = displayName?.trim() || email?.split('@')[0] || '';
+  const parts = source.split(/[\s._-]+/).filter(Boolean);
+  const first = parts[0]?.[0] ?? '';
+  const second = parts[1]?.[0] ?? '';
+  const joined = (first + second).toUpperCase();
+  return joined || (email?.[0] ?? '?').toUpperCase();
+}
+
 export default async function DashboardPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user
+    ? await supabase.from('profiles').select('display_name').eq('id', user.id).single()
+    : { data: null };
+
   const [stats, cashflow, breakdown, nextIncome] = await Promise.all([
     getDashboardStats(),
     getMonthlyCashflow(6),
@@ -25,12 +41,20 @@ export default async function DashboardPage() {
     getNextIncome(),
   ]);
 
-  const monthLabel = new Date().toLocaleString('en-MY', { month: 'long' });
-  const monthYearLabel = new Date().toLocaleString('en-MY', { month: 'long', year: 'numeric' });
+  const now = new Date();
+  const monthLabel = now.toLocaleString('en-MY', { month: 'long' });
+  const monthYearLabel = now.toLocaleString('en-MY', { month: 'long', year: 'numeric' });
+  const dayLabel = now.toLocaleDateString('en-MY', { weekday: 'long', day: 'numeric', month: 'short' });
+
+  const initials = computeInitials(profile?.display_name, user?.email);
 
   return (
     <main>
-      <PageHeader title="Belanjawan." />
+      <PageHeader
+        title="Belanjawan."
+        subtitle={dayLabel}
+        avatar={{ initials, href: '/app/settings', label: 'Account' }}
+      />
 
       <div className="px-6 md:px-10 py-6 md:py-12 space-y-12 md:space-y-16">
 
