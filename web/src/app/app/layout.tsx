@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { getCurrentHousehold } from '@/lib/households/queries';
 import { createClient } from '@/lib/supabase/server';
 import { AppSidebar } from '@/components/app-sidebar';
+import { BottomNav } from '@/components/shell/bottom-nav';
 import {
   SidebarInset,
   SidebarProvider,
@@ -17,10 +18,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <SidebarProvider>
-      <AppSidebar householdName={household.name} userEmail={userEmail} />
+      <div className="hidden md:contents">
+        <AppSidebar householdName={household.name} userEmail={userEmail} />
+      </div>
       <SidebarInset>
-        {children}
+        <div className="pb-24 md:pb-0">{children}</div>
       </SidebarInset>
+      <BottomNav userEmail={userEmail} householdName={household.name} />
     </SidebarProvider>
   );
 }
