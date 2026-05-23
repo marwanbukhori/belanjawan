@@ -4,10 +4,10 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  LayoutDashboardIcon,
-  ReceiptIcon,
-  WalletIcon,
-  SettingsIcon,
+  LayoutDashboard,
+  ArrowLeftRight,
+  Wallet,
+  Settings2,
 } from "lucide-react"
 
 import { NavUser } from "@/components/nav-user"
@@ -18,6 +18,7 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -25,39 +26,54 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 
-const navItems = [
-  { href: "/app", label: "Dashboard", icon: LayoutDashboardIcon },
-  { href: "/app/transactions", label: "Transactions", icon: ReceiptIcon },
-  { href: "/app/accounts", label: "Accounts", icon: WalletIcon },
-  { href: "/app/settings", label: "Settings", icon: SettingsIcon },
+const navGroups = [
+  {
+    label: "Money",
+    items: [
+      { href: "/app", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/app/transactions", label: "Transactions", icon: ArrowLeftRight },
+      { href: "/app/accounts", label: "Accounts", icon: Wallet },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { href: "/app/settings", label: "Settings", icon: Settings2 },
+    ],
+  },
 ]
 
-function NavItems() {
+function NavGroups() {
   const pathname = usePathname()
   return (
-    <SidebarGroup>
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {navItems.map((item) => {
-            const isActive =
-              pathname === item.href ||
-              (item.href !== "/app" && pathname.startsWith(item.href + "/"))
-            return (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  render={<Link href={item.href} />}
-                  isActive={isActive}
-                  tooltip={item.label}
-                >
-                  <item.icon />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            )
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+    <>
+      {navGroups.map((group) => (
+        <SidebarGroup key={group.label}>
+          <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {group.items.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== "/app" && pathname.startsWith(item.href + "/"))
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      render={<Link href={item.href} />}
+                      isActive={isActive}
+                      tooltip={item.label}
+                    >
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      ))}
+    </>
   )
 }
 
@@ -81,7 +97,7 @@ export function AppSidebar({
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <NavItems />
+        <NavGroups />
       </SidebarContent>
       <SidebarFooter>
         <NavUser userEmail={userEmail} />
