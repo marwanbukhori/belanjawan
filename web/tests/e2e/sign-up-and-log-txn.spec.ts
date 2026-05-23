@@ -24,26 +24,25 @@ test('new user can sign up, create household, and log a transaction', async ({ p
   await expect(page).toHaveURL(/\/app\/transactions\/new$/);
   await page.getByLabel(/amount/i).fill('12.34');
 
-  // The form has 2 base-ui Select triggers (Account, Category).
-  // base-ui Select.Trigger renders as a <button> with data-slot="select-trigger".
-  // base-ui Select popup has data-open attribute when open, data-closed when closed.
-  const selectTriggers = page.locator('[data-slot="select-trigger"]');
-  // Items scoped inside the open popup.
-  const openContent = page.locator('[data-slot="select-content"][data-open]');
-  const openItem = openContent.locator('[data-slot="select-item"]').first();
+  // The form has 2 Radix Select triggers (Account, Category).
+  // Radix Select.Trigger renders as a <button role="combobox">.
+  // Radix Select popup items have role="option".
+  const selectTriggers = page.getByRole('combobox');
 
   // Open Account select and pick first item.
   await selectTriggers.nth(0).click();
-  await expect(openContent).toBeVisible({ timeout: 5000 });
-  await openItem.click();
+  const firstOption = page.getByRole('option').first();
+  await expect(firstOption).toBeVisible({ timeout: 5000 });
+  await firstOption.click();
   // Wait for popup to close before proceeding.
-  await expect(openContent).not.toBeVisible({ timeout: 3000 });
+  await expect(firstOption).not.toBeVisible({ timeout: 3000 });
 
   // Open Category select and pick first item.
   await selectTriggers.nth(1).click();
-  await expect(openContent).toBeVisible({ timeout: 5000 });
-  await openItem.click();
-  await expect(openContent).not.toBeVisible({ timeout: 3000 });
+  const firstOption2 = page.getByRole('option').first();
+  await expect(firstOption2).toBeVisible({ timeout: 5000 });
+  await firstOption2.click();
+  await expect(firstOption2).not.toBeVisible({ timeout: 3000 });
 
   await page.getByLabel(/description/i).fill('lunch at Mydin');
   await page.getByRole('button', { name: /save transaction/i }).click();

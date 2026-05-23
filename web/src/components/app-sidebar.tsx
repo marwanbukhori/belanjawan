@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   ArrowLeftRight,
   Wallet,
+  Target,
   Settings2,
 } from "lucide-react"
 
@@ -33,6 +34,7 @@ const navGroups = [
       { href: "/app", label: "Dashboard", icon: LayoutDashboard },
       { href: "/app/transactions", label: "Transactions", icon: ArrowLeftRight },
       { href: "/app/accounts", label: "Accounts", icon: Wallet },
+      { href: "/app/budgets", label: "Budgets", icon: Target },
     ],
   },
   {
@@ -59,12 +61,14 @@ function NavGroups() {
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
-                      render={<Link href={item.href} />}
+                      asChild
                       isActive={isActive}
                       tooltip={item.label}
                     >
-                      <item.icon />
-                      <span>{item.label}</span>
+                      <Link href={item.href}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )
