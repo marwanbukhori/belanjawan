@@ -10,7 +10,12 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -19,7 +24,8 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { ChevronsUpDownIcon, LogOutIcon } from "lucide-react"
+import { ChevronsUpDownIcon, LogOutIcon, Moon, Monitor, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
 import { signOutAction } from "@/lib/auth/sign-out-action"
 
 function getInitials(email: string): string {
@@ -33,6 +39,8 @@ function getInitials(email: string): string {
 export function NavUser({ userEmail }: { userEmail: string }) {
   const { isMobile } = useSidebar()
   const initials = getInitials(userEmail)
+  const { theme, setTheme } = useTheme()
+  const currentTheme = theme ?? 'system'
 
   return (
     <SidebarMenu>
@@ -69,6 +77,27 @@ export function NavUser({ userEmail }: { userEmail: string }) {
                 </div>
               </DropdownMenuLabel>
             </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <Sun className="size-4 dark:hidden" />
+                <Moon className="size-4 hidden dark:block" />
+                <span>Theme</span>
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuRadioGroup value={currentTheme} onValueChange={setTheme}>
+                  <DropdownMenuRadioItem value="light">
+                    <Sun className="size-4 mr-2" /> Light
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="dark">
+                    <Moon className="size-4 mr-2" /> Dark
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="system">
+                    <Monitor className="size-4 mr-2" /> System
+                  </DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <form action={signOutAction} className="w-full">
