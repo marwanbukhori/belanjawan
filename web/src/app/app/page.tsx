@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Camera } from 'lucide-react';
+import { Camera, Wallet, TrendingUp, TrendingDown, Scale } from 'lucide-react';
 import { getDashboardStats, getMonthlyCashflow, getCategoryBreakdown } from '@/lib/dashboard/queries';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
@@ -43,27 +43,32 @@ export default async function DashboardPage() {
         </div>
       </header>
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <StatCard
           label="Total balance"
           cents={stats.total_balance_cents}
           subtitle={`Across ${stats.account_count} account${stats.account_count === 1 ? '' : 's'}`}
+          tone="brand"
+          icon={Wallet}
         />
         <StatCard
           label="Income this month"
           cents={stats.month_income_cents}
           tone="positive"
+          icon={TrendingUp}
         />
         <StatCard
           label="Expenses this month"
           cents={stats.month_expense_cents}
           tone="negative"
+          icon={TrendingDown}
         />
         <StatCard
           label="Net this month"
           cents={stats.month_net_cents}
           tone={stats.month_net_cents >= 0 ? 'positive' : 'negative'}
           subtitle={savingsLabel}
+          icon={Scale}
         />
       </section>
 
