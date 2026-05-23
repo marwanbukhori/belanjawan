@@ -4,9 +4,11 @@
 
 **Goal:** Ship the smallest meaningful end-to-end slice: a user can sign up, create a household (which auto-creates a "Cash" account), log a manual transaction, and see it in a list. Multi-tenant isolation enforced by RLS from day 1.
 
-**Architecture:** Next.js 15 App Router. React Server Components for reads, Server Actions for writes. Supabase (Postgres + Auth) as the backend. Every domain table has `household_id` and an RLS policy restricting access to household members. Tests are layered: Vitest unit tests for pure logic, Vitest integration tests against a local Supabase stack for RLS verification, and Playwright E2E for the happy path in a mobile viewport.
+**Architecture:** Next.js 16 App Router. React 19 Server Components for reads, Server Actions for writes. Supabase (Postgres + Auth) as the backend. Every domain table has `household_id` and an RLS policy restricting access to household members. Tests are layered: Vitest unit tests for pure logic, Vitest integration tests against a local Supabase stack for RLS verification, and Playwright E2E for the happy path in a mobile viewport.
 
-**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, shadcn/ui (New York / neutral), `@supabase/ssr`, `@supabase/supabase-js` v2, Zod, Vitest, React Testing Library, Playwright, pnpm, Supabase CLI (Docker-based local dev stack).
+**Tech Stack:** Next.js 16.2, React 19, TypeScript, **Tailwind CSS v4** (CSS-first config via `@theme` in `globals.css`; no `tailwind.config.ts`), shadcn/ui (New York / neutral; default registry currently uses `@base-ui/react` / base-nova preset, API-compatible with the older Radix-based shadcn), `@supabase/ssr`, `@supabase/supabase-js` v2, Zod, Vitest, React Testing Library, Playwright, pnpm 11+, Supabase CLI (Docker-based local dev stack).
+
+> **Stack note (added during execution):** The plan was written before `create-next-app@latest` defaulted to Next 16 + Tailwind v4. Component imports (`@/components/ui/...`) and APIs are the same. References to `tailwind.config.ts` below are obsolete — Tailwind v4 lives in CSS. Theme tokens are defined inside `globals.css` via `@theme {}` blocks (already done by `shadcn@latest init`).
 
 **Out of scope for this plan (separate plans will cover):** receipt capture and Tesseract OCR, budgets, recurring transactions, tax-relief dashboard, zakat module, Chip subscriptions and free-tier gating, monthly snapshots, marketing pages, Sentry/PostHog/Uptime Robot, native PWA install prompt, multi-language toggle.
 
@@ -28,9 +30,10 @@
 │       └── 0004_money_rls.sql           # RLS + balance trigger
 └── web/
     ├── package.json
-    ├── next.config.mjs
+    ├── next.config.ts                     # Next 16 uses .ts (was .mjs)
     ├── tsconfig.json
-    ├── tailwind.config.ts
+    # tailwind.config.ts removed — Tailwind v4 uses CSS-first @theme in globals.css
+    ├── postcss.config.mjs                 # @tailwindcss/postcss plugin
     ├── components.json
     ├── vitest.config.ts
     ├── playwright.config.ts
@@ -141,7 +144,8 @@ Expected: `v20.x` or `v22.x`.
 ## Task 1: Scaffold the Next.js application
 
 **Files:**
-- Create: `web/package.json`, `web/next.config.mjs`, `web/tsconfig.json`, `web/tailwind.config.ts`, `web/postcss.config.mjs`, `web/src/app/{layout,page}.tsx`, `web/src/app/globals.css`, `web/public/*`, `web/.eslintrc.json`
+- Create: `web/package.json`, `web/next.config.ts`, `web/tsconfig.json`, `web/postcss.config.mjs`, `web/src/app/{layout,page}.tsx`, `web/src/app/globals.css`, `web/public/*`, `web/eslint.config.mjs`
+- (No `tailwind.config.ts` under Tailwind v4 — config lives in `globals.css`.)
 
 - [ ] **Step 1: Run create-next-app into `web/`**
 
