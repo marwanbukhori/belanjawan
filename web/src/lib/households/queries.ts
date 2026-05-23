@@ -22,3 +22,16 @@ export async function getCurrentHousehold() {
 
   return household;
 }
+
+export async function listHouseholdMembers() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('household_members')
+    .select('user_id, profiles ( display_name )')
+    .order('joined_at');
+  if (error) throw error;
+  return (data ?? []).map((row) => ({
+    user_id: row.user_id as string,
+    display_name: (row.profiles as { display_name?: string } | null)?.display_name ?? 'Member',
+  }));
+}
