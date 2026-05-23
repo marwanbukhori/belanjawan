@@ -1,5 +1,6 @@
 import { listAccountsForCurrentHousehold, listCategoriesForCurrentHousehold } from '@/lib/transactions/queries';
 import { NewReceiptFlow } from '@/components/receipts/new-receipt-flow';
+import { PageHeader } from '@/components/shell/page-header';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,9 +11,13 @@ export default async function NewReceiptPage() {
   ]);
 
   return (
-    <main className="p-4 md:p-6 space-y-4 max-w-2xl">
-      <h1 className="text-2xl font-semibold">Snap a receipt</h1>
-      <NewReceiptFlow accounts={accounts as never} categories={categories as never} />
+    <main>
+      <PageHeader title="Snap a receipt." />
+      <div className="px-6 md:px-10 py-6 md:py-12">
+        <div className="rounded-3xl bg-surface-soft p-6 md:p-8 max-w-2xl">
+          <NewReceiptFlow accounts={accounts as never} categories={categories as never} />
+        </div>
+      </div>
     </main>
   );
 }

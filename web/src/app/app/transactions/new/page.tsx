@@ -1,5 +1,6 @@
 import { listAccountsForCurrentHousehold, listCategoriesForCurrentHousehold } from '@/lib/transactions/queries';
 import { TxnForm } from '@/components/txn/txn-form';
+import { PageHeader } from '@/components/shell/page-header';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,9 +11,13 @@ export default async function NewTransactionPage() {
   ]);
 
   return (
-    <main className="p-4 md:p-6 space-y-4">
-      <h1 className="text-2xl font-semibold">New transaction</h1>
-      <TxnForm accounts={accounts} categories={categories} />
+    <main>
+      <PageHeader title="New transaction." />
+      <div className="px-6 md:px-10 py-6 md:py-12">
+        <div className="rounded-3xl bg-surface-soft p-6 md:p-8 max-w-xl">
+          <TxnForm accounts={accounts} categories={categories} />
+        </div>
+      </div>
     </main>
   );
 }
