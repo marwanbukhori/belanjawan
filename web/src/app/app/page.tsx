@@ -5,6 +5,7 @@ import { StatCard } from '@/components/dashboard/stat-card';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
 import { CategoryDonut } from '@/components/dashboard/category-donut';
 import { RecentTransactionsCard } from '@/components/dashboard/recent-transactions-card';
+import { BudgetProgressWidget } from '@/components/budgets/budget-progress-widget';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,6 +61,8 @@ export default async function DashboardPage() {
       </section>
 
       <RecentTransactionsCard />
+
+      <BudgetProgressWidget />
     </main>
   );
 }
