@@ -1,6 +1,3 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Camera } from 'lucide-react';
 import {
   getDashboardStats,
   getMonthlyCashflow,
@@ -33,42 +30,7 @@ export default async function DashboardPage() {
 
   return (
     <main>
-      <PageHeader
-        title="Belanjawan."
-        actions={
-          <>
-            <Button
-              asChild
-              variant="outline"
-              size="icon"
-              className="md:hidden rounded-full shadow-elev-1 hover:shadow-elev-2 transition-shadow"
-              aria-label="Snap a receipt"
-            >
-              <Link href="/app/receipts/new"><Camera className="size-4" /></Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="hidden md:inline-flex rounded-full shadow-elev-1 hover:shadow-elev-2 transition-shadow"
-            >
-              <Link href="/app/receipts/new"><Camera className="size-4 mr-2" /> Snap</Link>
-            </Button>
-            <Button
-              asChild
-              size="sm"
-              className="md:hidden rounded-full hover:shadow-elev-2 transition-shadow"
-            >
-              <Link href="/app/transactions/new">Add</Link>
-            </Button>
-            <Button
-              asChild
-              className="hidden md:inline-flex rounded-full hover:shadow-elev-2 transition-shadow"
-            >
-              <Link href="/app/transactions/new">Add transaction</Link>
-            </Button>
-          </>
-        }
-      />
+      <PageHeader title="Belanjawan." />
 
       <div className="px-4 md:px-6 py-6 md:py-12 space-y-12 md:space-y-16">
 

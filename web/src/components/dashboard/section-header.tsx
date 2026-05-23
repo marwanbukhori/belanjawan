@@ -14,17 +14,17 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('mb-6 md:mb-8', className)}>
-      <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.035em] text-foreground">
+    <div className={cn('mb-4 md:mb-5', className)}>
+      <h2 className="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-foreground">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-2 text-base md:text-lg text-muted-foreground">{subtitle}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       )}
       {link && (
         <Link
           href={link.href}
-          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
+          className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
         >
           {link.label} <span aria-hidden>›</span>
         </Link>
