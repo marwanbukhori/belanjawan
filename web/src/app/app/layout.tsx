@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <AppSidebar householdName={household.name} userEmail={userEmail} />
       </div>
       <SidebarInset>
-        <div className="pb-24 md:pb-0">{children}</div>
+        <div className="pb-24 md:pb-0 overflow-x-clip">{children}</div>
       </SidebarInset>
       <BottomNav userEmail={userEmail} householdName={household.name} />
     </SidebarProvider>

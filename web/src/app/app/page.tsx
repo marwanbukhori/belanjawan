@@ -25,13 +25,19 @@ export default async function DashboardPage() {
 
   return (
     <main className="p-4 md:p-6 space-y-6">
-      <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <div className="flex items-center gap-2">
-          <Button asChild variant="outline">
+      <header className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold truncate">Dashboard</h1>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button asChild variant="outline" size="icon" className="md:hidden" aria-label="Snap a receipt">
+            <Link href="/app/receipts/new"><Camera className="size-4" /></Link>
+          </Button>
+          <Button asChild variant="outline" className="hidden md:inline-flex">
             <Link href="/app/receipts/new"><Camera className="size-4 mr-2" /> Snap</Link>
           </Button>
-          <Button asChild>
+          <Button asChild size="sm" className="md:hidden">
+            <Link href="/app/transactions/new">Add</Link>
+          </Button>
+          <Button asChild className="hidden md:inline-flex">
             <Link href="/app/transactions/new">Add transaction</Link>
           </Button>
         </div>
@@ -61,9 +67,13 @@ export default async function DashboardPage() {
         />
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-3">
-        <CashflowChart data={cashflow} />
-        <CategoryDonut data={breakdown} monthLabel={monthLabel} />
+      <section className="grid gap-4 lg:grid-cols-3 min-w-0">
+        <div className="min-w-0 lg:col-span-2">
+          <CashflowChart data={cashflow} />
+        </div>
+        <div className="min-w-0">
+          <CategoryDonut data={breakdown} monthLabel={monthLabel} />
+        </div>
       </section>
 
       <RecentTransactionsCard />
