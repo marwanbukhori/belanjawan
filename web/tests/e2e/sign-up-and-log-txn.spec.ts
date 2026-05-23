@@ -1,46 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-const MAILPIT_URL = process.env.MAILPIT_URL ?? 'http://127.0.0.1:54324';
-
-async function fetchLatestMagicLink(email: string): Promise<string> {
-  // Mailpit messages list endpoint returns newest-first.
-  for (let i = 0; i < 30; i++) {
-    const listRes = await fetch(`${MAILPIT_URL}/api/v1/messages`);
-    if (listRes.ok) {
-      const list = await listRes.json();
-      const messages = list?.messages ?? [];
-      const mine = messages.find((m: any) =>
-        Array.isArray(m.To) && m.To.some((t: any) => t.Address === email)
-      );
-      if (mine) {
-        const detailRes = await fetch(`${MAILPIT_URL}/api/v1/message/${mine.ID}`);
-        if (detailRes.ok) {
-          const detail = await detailRes.json();
-          const body: string = (detail.Text ?? '') + '\n' + (detail.HTML ?? '');
-          // Prefer the verify URL (it sets cookies); fall back to any http(s) link.
-          const verify = body.match(/https?:\/\/[^\s"<>]+\/auth\/v1\/verify[^\s"<>]+/)?.[0];
-          if (verify) return verify;
-          const any = body.match(/https?:\/\/[^\s"<>]+/)?.[0];
-          if (any) return any;
-        }
-      }
-    }
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  throw new Error(`No magic link delivered for ${email}`);
-}
-
 test('new user can sign up, create household, and log a transaction', async ({ page }) => {
   const email = `e2e-${Date.now()}@belanjawan.test`;
+  const password = 'password123';
 
   await page.goto('/auth/sign-up');
   await page.getByLabel('Email').fill(email);
-  await page.getByRole('button', { name: /send magic link/i }).click();
-  await expect(page.getByText(/check your email/i)).toBeVisible();
-
-  const link = await fetchLatestMagicLink(email);
-  // Follow the magic link. Supabase verifies + sets cookies + redirects to '/'.
-  await page.goto(link);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: /create account/i }).click();
 
   // Root sends authed user with no household to onboarding.
   await expect(page).toHaveURL(/\/onboarding(\/|$)/);

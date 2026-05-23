@@ -8,8 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 
-export function MagicLinkForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
+export function PasswordAuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [pending, setPending] = useState(false);
   const router = useRouter();
   const supabase = createClient();
@@ -18,13 +19,12 @@ export function MagicLinkForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
     e.preventDefault();
     setPending(true);
 
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-        shouldCreateUser: mode === 'sign-up',
-      },
-    });
+    let error;
+    if (mode === 'sign-up') {
+      ({ error } = await supabase.auth.signUp({ email, password }));
+    } else {
+      ({ error } = await supabase.auth.signInWithPassword({ email, password }));
+    }
 
     setPending(false);
 
@@ -32,7 +32,10 @@ export function MagicLinkForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
       toast.error(error.message);
       return;
     }
-    router.push('/auth/check-email');
+
+    // Server-side will check membership + route correctly.
+    router.refresh();
+    router.push('/');
   }
 
   return (
@@ -42,14 +45,28 @@ export function MagicLinkForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         <Input
           id="email"
           type="email"
+          autoComplete="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
         />
       </div>
+      <div className="space-y-2">
+        <Label htmlFor="password">Password</Label>
+        <Input
+          id="password"
+          type="password"
+          autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
+          required
+          minLength={8}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder={mode === 'sign-up' ? 'At least 8 characters' : 'Your password'}
+        />
+      </div>
       <Button type="submit" disabled={pending} className="w-full">
-        {pending ? 'Sending…' : 'Send magic link'}
+        {pending ? (mode === 'sign-up' ? 'Creating account…' : 'Signing in…') : (mode === 'sign-up' ? 'Create account' : 'Sign in')}
       </Button>
     </form>
   );
