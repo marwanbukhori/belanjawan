@@ -4,6 +4,7 @@ import {
   getCategoryBreakdown,
   getNextIncome,
 } from '@/lib/dashboard/queries';
+import { getCurrentHousehold } from '@/lib/households/queries';
 import { PageHeader } from '@/components/shell/page-header';
 import { SectionHeader } from '@/components/dashboard/section-header';
 import { SectionDivider } from '@/components/dashboard/section-divider';
@@ -18,19 +19,29 @@ import { RecentTransactionsCard } from '@/components/dashboard/recent-transactio
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-  const [stats, cashflow, breakdown, nextIncome] = await Promise.all([
+  const [stats, cashflow, breakdown, nextIncome, household] = await Promise.all([
     getDashboardStats(),
     getMonthlyCashflow(6),
     getCategoryBreakdown(5),
     getNextIncome(),
+    getCurrentHousehold(),
   ]);
 
-  const monthLabel = new Date().toLocaleString('en-MY', { month: 'long' });
-  const monthYearLabel = new Date().toLocaleString('en-MY', { month: 'long', year: 'numeric' });
+  const now = new Date();
+  const monthLabel = now.toLocaleString('en-MY', { month: 'long' });
+  const monthYearLabel = now.toLocaleString('en-MY', { month: 'long', year: 'numeric' });
+  const dateLabel = now.toLocaleDateString('en-MY', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+  });
 
   return (
     <main>
-      <PageHeader title="Belanjawan." />
+      <PageHeader
+        title={household?.name ?? 'Household'}
+        subtitle={dateLabel}
+      />
 
       <div className="px-6 md:px-10 py-6 md:py-12 space-y-12 md:space-y-16">
 
