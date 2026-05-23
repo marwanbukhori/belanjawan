@@ -2,8 +2,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Light is the default — Bridge-inspired palette */
+/* ---------------------------------------------------------------------
+ * Palette: white + grey + BMW Individual "Platinum Bronze" (#A38566).
+ * Apple-inspired: generous radius, soft shadows, refined easing.
+ * ------------------------------------------------------------------- */
+
 :root {
+  /* Page surfaces */
   --background: #ffffff;
   --foreground: #0a0a0a;
 
@@ -12,9 +17,22 @@
   --popover: #ffffff;
   --popover-foreground: #0a0a0a;
 
-  --primary: #0075e2;
+  /* Brand — Platinum Bronze */
+  --bronze-50:  #faf6f1;
+  --bronze-100: #f1e9dc;
+  --bronze-200: #e2d2b8;
+  --bronze-300: #ceb692;
+  --bronze-400: #b89876;
+  --bronze-500: #a38566;  /* ★ primary */
+  --bronze-600: #8b6f51;
+  --bronze-700: #6f5840;
+  --bronze-800: #4d3d2c;
+  --bronze-900: #2c241a;
+
+  --primary: var(--bronze-500);
   --primary-foreground: #ffffff;
 
+  /* Neutral greys */
   --secondary: #f4f4f5;
   --secondary-foreground: #18181b;
   --muted: #f5f5f5;
@@ -22,72 +40,88 @@
   --accent: #f5f5f5;
   --accent-foreground: #171717;
 
-  --destructive: #df2225;
+  --destructive: #c44a3d;
   --destructive-foreground: #ffffff;
 
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a1a1a1;
+  --border: #e8e4dd;
+  --input: #e8e4dd;
+  --ring: var(--bronze-400);
 
-  /* Blue chart scale — like Bridge */
-  --chart-1: #90c5ff;
-  --chart-2: #3080ff;
-  --chart-3: #155dfc;
-  --chart-4: #1447e6;
-  --chart-5: #193cb8;
+  /* Charts in bronze scale */
+  --chart-1: var(--bronze-200);
+  --chart-2: var(--bronze-300);
+  --chart-3: var(--bronze-400);
+  --chart-4: var(--bronze-500);
+  --chart-5: var(--bronze-700);
 
-  --radius: 0.875rem;
+  --radius: 1rem;
 
-  --sidebar: #fafafa;
+  /* Sidebar — slightly warm off-white */
+  --sidebar: #fafaf8;
   --sidebar-foreground: #0a0a0a;
-  --sidebar-primary: #155dfc;
-  --sidebar-primary-foreground: #eff6ff;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #171717;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #a1a1a1;
+  --sidebar-primary: var(--bronze-500);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1ede5;
+  --sidebar-accent-foreground: var(--bronze-700);
+  --sidebar-border: #ebe6dc;
+  --sidebar-ring: var(--bronze-400);
+
+  /* Apple-inspired shadows (soft, layered, multi-stop) */
+  --shadow-elev-1: 0 1px 2px rgba(28, 22, 16, 0.04), 0 1px 1px rgba(28, 22, 16, 0.02);
+  --shadow-elev-2: 0 1px 2px rgba(28, 22, 16, 0.04), 0 8px 24px -12px rgba(28, 22, 16, 0.08);
+  --shadow-elev-3: 0 2px 4px rgba(28, 22, 16, 0.06), 0 16px 32px -16px rgba(28, 22, 16, 0.14);
+  --shadow-bronze: 0 8px 24px -10px rgba(163, 133, 102, 0.35);
+
+  /* Apple-inspired easing */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
+  --background: #0e0c0a;
+  --foreground: #f5f1ea;
 
-  --card: #141414;
-  --card-foreground: #fafafa;
-  --popover: #141414;
-  --popover-foreground: #fafafa;
+  --card: #181512;
+  --card-foreground: #f5f1ea;
+  --popover: #181512;
+  --popover-foreground: #f5f1ea;
 
-  --primary: #3b9eff;
-  --primary-foreground: #0a0a0a;
+  --primary: var(--bronze-400);
+  --primary-foreground: #0e0c0a;
 
-  --secondary: #1f1f1f;
-  --secondary-foreground: #fafafa;
-  --muted: #1a1a1a;
-  --muted-foreground: #8a8a8a;
-  --accent: #1f1f1f;
-  --accent-foreground: #fafafa;
+  --secondary: #221d18;
+  --secondary-foreground: #f5f1ea;
+  --muted: #1c1814;
+  --muted-foreground: #998b78;
+  --accent: #221d18;
+  --accent-foreground: #f5f1ea;
 
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
+  --destructive: #d8746a;
+  --destructive-foreground: #0e0c0a;
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #404040;
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--bronze-500);
 
-  --chart-1: #3b9eff;
-  --chart-2: #60a5fa;
-  --chart-3: #93c5fd;
-  --chart-4: #2563eb;
-  --chart-5: #1d4ed8;
+  --chart-1: var(--bronze-700);
+  --chart-2: var(--bronze-600);
+  --chart-3: var(--bronze-500);
+  --chart-4: var(--bronze-400);
+  --chart-5: var(--bronze-300);
 
-  --sidebar: #141414;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #3b9eff;
-  --sidebar-primary-foreground: #0a0a0a;
-  --sidebar-accent: #1f1f1f;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: #525252;
+  --sidebar: #15110d;
+  --sidebar-foreground: #f5f1ea;
+  --sidebar-primary: var(--bronze-400);
+  --sidebar-primary-foreground: #0e0c0a;
+  --sidebar-accent: #221d18;
+  --sidebar-accent-foreground: var(--bronze-300);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: var(--bronze-500);
+
+  --shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-elev-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-elev-3: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 32px -16px rgba(0, 0, 0, 0.8);
+  --shadow-bronze: 0 8px 24px -10px rgba(184, 152, 118, 0.35);
 }
 
 @theme inline {
@@ -110,11 +144,24 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  --color-bronze-50:  var(--bronze-50);
+  --color-bronze-100: var(--bronze-100);
+  --color-bronze-200: var(--bronze-200);
+  --color-bronze-300: var(--bronze-300);
+  --color-bronze-400: var(--bronze-400);
+  --color-bronze-500: var(--bronze-500);
+  --color-bronze-600: var(--bronze-600);
+  --color-bronze-700: var(--bronze-700);
+  --color-bronze-800: var(--bronze-800);
+  --color-bronze-900: var(--bronze-900);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -123,20 +170,69 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", monospace;
+
+  /* SF Pro first, Inter fallback. On Mac/iOS, users see the real SF. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                var(--font-inter), Inter, ui-sans-serif, system-ui, "Segoe UI",
+                Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", var(--font-mono), Menlo,
+                Consolas, "Liberation Mono", monospace;
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
-  body { @apply bg-background text-foreground; }
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-  /* Bridge-style tight heading letter-spacing */
-  h1 { letter-spacing: -0.04em; }
-  h2 { letter-spacing: -0.03em; }
-  h3 { letter-spacing: -0.02em; }
+  html, body {
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Apple-style heading rhythm — tight tracking, refined weights */
+  h1 { letter-spacing: -0.035em; font-weight: 600; }
+  h2 { letter-spacing: -0.025em; font-weight: 600; }
+  h3 { letter-spacing: -0.02em;  font-weight: 600; }
+
+  /* Smooth motion default for interactive elements */
+  button, a, [role="button"] {
+    transition-timing-function: var(--ease-apple);
+  }
+}
+
+@layer utilities {
+  .shadow-elev-1 { box-shadow: var(--shadow-elev-1); }
+  .shadow-elev-2 { box-shadow: var(--shadow-elev-2); }
+  .shadow-elev-3 { box-shadow: var(--shadow-elev-3); }
+  .shadow-bronze { box-shadow: var(--shadow-bronze); }
+
+  /* Subtle bronze gradient sheen, used as a hover accent overlay */
+  .sheen-bronze {
+    background-image: linear-gradient(135deg,
+      rgba(163, 133, 102, 0) 0%,
+      rgba(163, 133, 102, 0.06) 50%,
+      rgba(163, 133, 102, 0) 100%);
+  }
+
+  /* Inner highlight on primary buttons (Apple-style top sheen) */
+  .btn-primary-shine {
+    background-image: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0) 50%);
+  }
+
+  /* Soft animated underline for active nav, can be triggered by group-hover */
+  @keyframes bronze-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(163, 133, 102, 0.5); }
+    50%      { box-shadow: 0 0 0 8px rgba(163, 133, 102, 0); }
+  }
+  .animate-bronze-pulse { animation: bronze-pulse 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
 }

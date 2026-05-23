@@ -7,6 +7,7 @@ import { CashflowChart } from '@/components/dashboard/cashflow-chart';
 import { CategoryDonut } from '@/components/dashboard/category-donut';
 import { RecentTransactionsCard } from '@/components/dashboard/recent-transactions-card';
 import { BudgetProgressWidget } from '@/components/budgets/budget-progress-widget';
+import { PageHeader } from '@/components/shell/page-header';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,25 +25,45 @@ export default async function DashboardPage() {
       : `Savings rate: ${Math.round(stats.savings_rate * 100)}%`;
 
   return (
-    <main className="p-4 md:p-6 space-y-6">
-      <header className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold truncate">Dashboard</h1>
-        <div className="flex items-center gap-2 shrink-0">
-          <Button asChild variant="outline" size="icon" className="md:hidden" aria-label="Snap a receipt">
-            <Link href="/app/receipts/new"><Camera className="size-4" /></Link>
-          </Button>
-          <Button asChild variant="outline" className="hidden md:inline-flex">
-            <Link href="/app/receipts/new"><Camera className="size-4 mr-2" /> Snap</Link>
-          </Button>
-          <Button asChild size="sm" className="md:hidden">
-            <Link href="/app/transactions/new">Add</Link>
-          </Button>
-          <Button asChild className="hidden md:inline-flex">
-            <Link href="/app/transactions/new">Add transaction</Link>
-          </Button>
-        </div>
-      </header>
+    <main>
+      <PageHeader
+        title="Dashboard"
+        actions={
+          <>
+            <Button
+              asChild
+              variant="outline"
+              size="icon"
+              className="md:hidden shadow-elev-1 hover:shadow-elev-2 transition-shadow"
+              aria-label="Snap a receipt"
+            >
+              <Link href="/app/receipts/new"><Camera className="size-4" /></Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="hidden md:inline-flex shadow-elev-1 hover:shadow-elev-2 transition-shadow"
+            >
+              <Link href="/app/receipts/new"><Camera className="size-4 mr-2" /> Snap</Link>
+            </Button>
+            <Button
+              asChild
+              size="sm"
+              className="md:hidden shadow-bronze hover:shadow-elev-3 hover:-translate-y-0.5 transition-all"
+            >
+              <Link href="/app/transactions/new">Add</Link>
+            </Button>
+            <Button
+              asChild
+              className="hidden md:inline-flex shadow-bronze hover:shadow-elev-3 hover:-translate-y-0.5 transition-all"
+            >
+              <Link href="/app/transactions/new">Add transaction</Link>
+            </Button>
+          </>
+        }
+      />
 
+      <div className="p-4 md:p-6 space-y-6">
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <StatCard
           label="Total balance"
@@ -84,6 +105,7 @@ export default async function DashboardPage() {
       <RecentTransactionsCard />
 
       <BudgetProgressWidget />
+      </div>
     </main>
   );
 }
