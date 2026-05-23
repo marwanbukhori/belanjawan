@@ -6,7 +6,7 @@ import { getCurrentHousehold } from '@/lib/households/queries';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/shell/page-header';
 import { cn } from '@/lib/utils';
-import { RenameHouseholdForm } from '@/components/settings/rename-household-form';
+import { EditAccountButton } from '@/components/settings/edit-account-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +31,10 @@ export default async function SettingsPage() {
 
         {/* Account */}
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight">Account</h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold tracking-tight">Account</h2>
+            <EditAccountButton initialHouseholdName={household?.name ?? ''} />
+          </div>
           <div className="rounded-3xl bg-surface-soft p-6 md:p-8 space-y-5">
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-wide text-muted-foreground">Signed in as</p>
@@ -41,14 +44,6 @@ export default async function SettingsPage() {
               <p className="text-xs uppercase tracking-wide text-muted-foreground">Household</p>
               <p className="font-medium">{household?.name}</p>
             </div>
-          </div>
-        </section>
-
-        {/* Household rename */}
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight">Household</h2>
-          <div className="rounded-3xl bg-surface-soft p-6 md:p-8">
-            <RenameHouseholdForm initialName={household?.name ?? ''} />
           </div>
         </section>
 

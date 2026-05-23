@@ -23,6 +23,7 @@ import {
   LogOutIcon,
   MoreHorizontal,
   ChevronRight,
+  HelpCircle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { signOutAction } from '@/lib/auth/sign-out-action';
@@ -31,6 +32,7 @@ const moreLinks = [
   { href: '/app/recurring', label: 'Recurring', icon: Repeat },
   { href: '/app/receipts', label: 'Receipts', icon: Receipt },
   { href: '/app/accounts', label: 'Accounts', icon: Wallet },
+  { href: '/app/faq', label: 'Help & FAQ', icon: HelpCircle },
   { href: '/app/settings', label: 'Settings', icon: Settings2 },
 ];
 
