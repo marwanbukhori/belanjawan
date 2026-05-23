@@ -36,3 +36,29 @@ export async function makeUser(opts: { displayName?: string } = {}) {
 export async function deleteUser(admin: SupabaseClient, id: string) {
   await admin.auth.admin.deleteUser(id);
 }
+
+export async function makeUserWithHousehold(name: string) {
+  const u = await makeUser({ displayName: name });
+
+  // Create a household via service role (bypasses RLS for setup)
+  const { data: hh, error: hErr } = await u.admin
+    .from('households')
+    .insert({ name: `${name}'s house`, created_by: u.id })
+    .select('id')
+    .single();
+  if (hErr || !hh) throw hErr ?? new Error('household create failed');
+
+  const { error: mErr } = await u.admin
+    .from('household_members')
+    .insert({ household_id: hh.id, user_id: u.id, role: 'owner' });
+  if (mErr) throw mErr;
+
+  const { data: acct, error: aErr } = await u.admin
+    .from('accounts')
+    .insert({ household_id: hh.id, name: 'Cash', kind: 'cash' })
+    .select('id')
+    .single();
+  if (aErr || !acct) throw aErr ?? new Error('account create failed');
+
+  return { ...u, householdId: hh.id, accountId: acct.id };
+}
