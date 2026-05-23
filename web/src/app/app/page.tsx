@@ -1,13 +1,20 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Camera, Wallet, TrendingUp, TrendingDown, Scale } from 'lucide-react';
-import { getDashboardStats, getMonthlyCashflow, getCategoryBreakdown } from '@/lib/dashboard/queries';
-import { StatCard } from '@/components/dashboard/stat-card';
+import { Camera } from 'lucide-react';
+import {
+  getDashboardStats,
+  getMonthlyCashflow,
+  getCategoryBreakdown,
+} from '@/lib/dashboard/queries';
+import { PageHeader } from '@/components/shell/page-header';
+import { SectionHeader } from '@/components/dashboard/section-header';
+import { CashflowHero } from '@/components/dashboard/cashflow-hero';
+import { SpendingByCategory } from '@/components/dashboard/spending-by-category';
+import { SavingsSummary } from '@/components/dashboard/savings-summary';
+import { QuickActions } from '@/components/dashboard/quick-actions';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
 import { CategoryDonut } from '@/components/dashboard/category-donut';
 import { RecentTransactionsCard } from '@/components/dashboard/recent-transactions-card';
-import { BudgetProgressWidget } from '@/components/budgets/budget-progress-widget';
-import { PageHeader } from '@/components/shell/page-header';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,11 +25,8 @@ export default async function DashboardPage() {
     getCategoryBreakdown(5),
   ]);
 
-  const monthLabel = new Date().toLocaleString('en-MY', { month: 'long', year: 'numeric' });
-  const savingsLabel =
-    stats.savings_rate == null
-      ? 'No income this month'
-      : `Savings rate: ${Math.round(stats.savings_rate * 100)}%`;
+  const monthLabel = new Date().toLocaleString('en-MY', { month: 'long' });
+  const monthYearLabel = new Date().toLocaleString('en-MY', { month: 'long', year: 'numeric' });
 
   return (
     <main>
@@ -63,48 +67,81 @@ export default async function DashboardPage() {
         }
       />
 
-      <div className="p-4 md:p-6 space-y-6">
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-        <StatCard
-          label="Total balance"
-          cents={stats.total_balance_cents}
-          subtitle={`Across ${stats.account_count} account${stats.account_count === 1 ? '' : 's'}`}
-          tone="brand"
-          icon={Wallet}
-        />
-        <StatCard
-          label="Income this month"
-          cents={stats.month_income_cents}
-          tone="positive"
-          icon={TrendingUp}
-        />
-        <StatCard
-          label="Expenses this month"
-          cents={stats.month_expense_cents}
-          tone="negative"
-          icon={TrendingDown}
-        />
-        <StatCard
-          label="Net this month"
-          cents={stats.month_net_cents}
-          tone={stats.month_net_cents >= 0 ? 'positive' : 'negative'}
-          subtitle={savingsLabel}
-          icon={Scale}
-        />
-      </section>
+      <div className="px-4 md:px-6 py-6 md:py-8 space-y-10 md:space-y-12">
 
-      <section className="grid gap-4 lg:grid-cols-3 min-w-0">
-        <div className="min-w-0 lg:col-span-2">
-          <CashflowChart data={cashflow} />
-        </div>
-        <div className="min-w-0">
-          <CategoryDonut data={breakdown} monthLabel={monthLabel} />
-        </div>
-      </section>
+        {/* 1 — Cashflow status (the "am I OK?" hero) */}
+        <section>
+          <SectionHeader title="Cashflow" hint={`Your money flow for ${monthYearLabel}`} />
+          <CashflowHero
+            incomeCents={stats.month_income_cents}
+            expenseCents={stats.month_expense_cents}
+            monthLabel={monthLabel}
+          />
+        </section>
 
-      <RecentTransactionsCard />
+        {/* 2 — Where it goes (top spending categories) */}
+        <section>
+          <SectionHeader
+            title="Where it goes"
+            hint="Top categories this month"
+            actions={
+              <Link
+                href="/app/transactions"
+                className="text-xs font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
+              >
+                See all transactions
+              </Link>
+            }
+          />
+          <SpendingByCategory data={breakdown} />
+        </section>
 
-      <BudgetProgressWidget />
+        {/* 3 — Savings */}
+        <section>
+          <SectionHeader title="Savings" hint="What's left after spending" />
+          <SavingsSummary
+            totalBalanceCents={stats.total_balance_cents}
+            accountCount={stats.account_count}
+            savingsRate={stats.savings_rate}
+            netCents={stats.month_net_cents}
+          />
+        </section>
+
+        {/* 4 — Quick actions */}
+        <section>
+          <SectionHeader title="Quick actions" hint="Set up your workflow" />
+          <QuickActions />
+        </section>
+
+        {/* 5 — Insights (deeper analytics, less urgent) */}
+        <section>
+          <SectionHeader title="Insights" hint="Last 6 months" />
+          <div className="grid gap-4 lg:grid-cols-3 min-w-0">
+            <div className="min-w-0 lg:col-span-2">
+              <CashflowChart data={cashflow} />
+            </div>
+            <div className="min-w-0">
+              <CategoryDonut data={breakdown} monthLabel={monthYearLabel} />
+            </div>
+          </div>
+        </section>
+
+        {/* 6 — Recent activity */}
+        <section>
+          <SectionHeader
+            title="Recent activity"
+            actions={
+              <Link
+                href="/app/transactions"
+                className="text-xs font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
+              >
+                See all
+              </Link>
+            }
+          />
+          <RecentTransactionsCard />
+        </section>
+
       </div>
     </main>
   );
