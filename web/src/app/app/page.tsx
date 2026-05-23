@@ -17,6 +17,7 @@ import { QuickActions } from '@/components/dashboard/quick-actions';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
 import { CategoryDonut } from '@/components/dashboard/category-donut';
 import { RecentTransactionsCard } from '@/components/dashboard/recent-transactions-card';
+import { SetupNudge } from '@/components/dashboard/setup-nudge';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,13 +37,20 @@ export default async function DashboardPage() {
     ? await supabase.from('profiles').select('display_name').eq('id', user.id).single()
     : { data: null };
 
-  const [stats, cashflow, breakdown, nextIncome, household] = await Promise.all([
+  const [stats, cashflow, breakdown, nextIncome, household, recurringCount] = await Promise.all([
     getDashboardStats(),
     getMonthlyCashflow(6),
     getCategoryBreakdown(5),
     getNextIncome(),
     getCurrentHousehold(),
+    supabase
+      .from('recurring_rules')
+      .select('id', { count: 'exact', head: true })
+      .eq('active', true)
+      .then((r) => r.count ?? 0),
   ]);
+
+  const needsSetup = recurringCount === 0;
 
   const now = new Date();
   const monthLabel = now.toLocaleString('en-MY', { month: 'long' });
@@ -80,6 +88,9 @@ export default async function DashboardPage() {
       />
 
       <div className="px-6 md:px-10 py-6 md:py-12 space-y-12 md:space-y-16">
+
+        {/* Setup nudge — only shown when no recurring rules exist */}
+        {needsSetup && <SetupNudge />}
 
         {/* SECTION 1 — Above the fold: Cashflow status + Quick actions */}
         <section>
