@@ -10,6 +10,7 @@ import {
   Wallet,
   Target,
   Settings2,
+  Receipt,
 } from "lucide-react"
 
 import { NavUser } from "@/components/nav-user"
@@ -37,6 +38,7 @@ const navGroups = [
       { href: "/app/recurring", label: "Recurring", icon: Repeat },
       { href: "/app/accounts", label: "Accounts", icon: Wallet },
       { href: "/app/budgets", label: "Budgets", icon: Target },
+      { href: "/app/receipts", label: "Receipts", icon: Receipt },
     ],
   },
   {
