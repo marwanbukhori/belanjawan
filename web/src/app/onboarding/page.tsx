@@ -26,10 +26,10 @@ export default async function OnboardingPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <Link href="/onboarding/create" className="w-full">
+          <Link href="/onboarding/create" className="block w-full">
             <Button className="w-full">Create a household</Button>
           </Link>
-          <Link href="/onboarding/join" className="w-full">
+          <Link href="/onboarding/join" className="block w-full">
             <Button variant="secondary" className="w-full">
               I have an invite
             </Button>
