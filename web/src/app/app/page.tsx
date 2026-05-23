@@ -9,6 +9,7 @@ import {
 } from '@/lib/dashboard/queries';
 import { PageHeader } from '@/components/shell/page-header';
 import { SectionHeader } from '@/components/dashboard/section-header';
+import { SectionDivider } from '@/components/dashboard/section-divider';
 import { CashflowHero } from '@/components/dashboard/cashflow-hero';
 import { SpendingByCategory } from '@/components/dashboard/spending-by-category';
 import { SavingsSummary } from '@/components/dashboard/savings-summary';
@@ -69,7 +70,7 @@ export default async function DashboardPage() {
         }
       />
 
-      <div className="px-4 md:px-6 py-6 md:py-12 space-y-16 md:space-y-24">
+      <div className="px-4 md:px-6 py-6 md:py-12 space-y-12 md:space-y-16">
 
         {/* SECTION 1 — Above the fold: Cashflow status + Quick actions */}
         <section>
@@ -95,6 +96,8 @@ export default async function DashboardPage() {
           </div>
         </section>
 
+        <SectionDivider />
+
         {/* SECTION 2 — Where it goes */}
         <section>
           <SectionHeader
@@ -104,6 +107,8 @@ export default async function DashboardPage() {
           />
           <SpendingByCategory data={breakdown} />
         </section>
+
+        <SectionDivider />
 
         {/* SECTION 3 — Savings */}
         <section>
@@ -115,6 +120,8 @@ export default async function DashboardPage() {
             netCents={stats.month_net_cents}
           />
         </section>
+
+        <SectionDivider />
 
         {/* SECTION 4 — Insights (deeper analytics, intentionally lower) */}
         <section>
@@ -128,6 +135,8 @@ export default async function DashboardPage() {
             </div>
           </div>
         </section>
+
+        <SectionDivider />
 
         {/* SECTION 5 — Recent activity */}
         <section>
