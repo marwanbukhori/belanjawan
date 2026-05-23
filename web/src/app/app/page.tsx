@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Camera } from 'lucide-react';
 import { getDashboardStats, getMonthlyCashflow, getCategoryBreakdown } from '@/lib/dashboard/queries';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { CashflowChart } from '@/components/dashboard/cashflow-chart';
@@ -26,9 +27,14 @@ export default async function DashboardPage() {
     <main className="p-4 md:p-6 space-y-6">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <Link href="/app/transactions/new">
-          <Button>Add transaction</Button>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline">
+            <Link href="/app/receipts/new"><Camera className="size-4 mr-2" /> Snap</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/app/transactions/new">Add transaction</Link>
+          </Button>
+        </div>
       </header>
 
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
