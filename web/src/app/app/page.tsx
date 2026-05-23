@@ -5,6 +5,7 @@ import {
   getDashboardStats,
   getMonthlyCashflow,
   getCategoryBreakdown,
+  getNextIncome,
 } from '@/lib/dashboard/queries';
 import { PageHeader } from '@/components/shell/page-header';
 import { SectionHeader } from '@/components/dashboard/section-header';
@@ -19,10 +20,11 @@ import { RecentTransactionsCard } from '@/components/dashboard/recent-transactio
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-  const [stats, cashflow, breakdown] = await Promise.all([
+  const [stats, cashflow, breakdown, nextIncome] = await Promise.all([
     getDashboardStats(),
     getMonthlyCashflow(6),
     getCategoryBreakdown(5),
+    getNextIncome(),
   ]);
 
   const monthLabel = new Date().toLocaleString('en-MY', { month: 'long' });
@@ -76,6 +78,7 @@ export default async function DashboardPage() {
             incomeCents={stats.month_income_cents}
             expenseCents={stats.month_expense_cents}
             monthLabel={monthLabel}
+            nextIncome={nextIncome}
           />
         </section>
 

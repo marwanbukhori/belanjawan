@@ -134,3 +134,43 @@ export async function getCategoryBreakdown(limit = 5): Promise<CategorySlice[]> 
   }
   return top;
 }
+
+export type NextIncome = {
+  amount_cents: number;
+  description: string;
+  occurs_on: string;     // ISO timestamp
+  days_until: number;    // 0 = today, 1 = tomorrow, ...
+};
+
+/**
+ * Find the user's next incoming recurring transaction (e.g., salary).
+ * Returns null if there's no active recurring credit scheduled.
+ */
+export async function getNextIncome(): Promise<NextIncome | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('recurring_rules')
+    .select('amount_cents, description, next_run_at')
+    .eq('active', true)
+    .eq('direction', 'credit')
+    .gt('next_run_at', new Date().toISOString())
+    .order('next_run_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  if (!data) return null;
+
+  const next = new Date(data.next_run_at);
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const target = new Date(Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate()));
+  const msPerDay = 86_400_000;
+  const days_until = Math.max(0, Math.round((target.getTime() - today.getTime()) / msPerDay));
+
+  return {
+    amount_cents: data.amount_cents,
+    description: data.description || 'Income',
+    occurs_on: data.next_run_at,
+    days_until,
+  };
+}

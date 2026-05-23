@@ -1,25 +1,40 @@
-import { ArrowUpRight, ArrowDownRight, TrendingUp, TrendingDown } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, ArrowDownRight, TrendingUp, TrendingDown, CalendarClock, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatCentsAsMyr } from '@/lib/money';
+import type { NextIncome } from '@/lib/dashboard/queries';
+
+function describeDays(d: number): string {
+  if (d <= 0) return 'today';
+  if (d === 1) return 'tomorrow';
+  return `in ${d} days`;
+}
 
 /**
  * Hero "am I OK this month?" card.
- * Big number, positive/negative tone, and a one-line summary.
+ * Big net number, positive/negative tone, income/expense bar,
+ * and (if known) a countdown to the next recurring income.
  */
 export function CashflowHero({
   incomeCents,
   expenseCents,
   monthLabel,
+  nextIncome,
 }: {
   incomeCents: number;
   expenseCents: number;
   monthLabel: string;
+  nextIncome: NextIncome | null;
 }) {
   const netCents = incomeCents - expenseCents;
   const isPositive = netCents >= 0;
   const Arrow = isPositive ? ArrowUpRight : ArrowDownRight;
   const Trend = isPositive ? TrendingUp : TrendingDown;
   const ratio = incomeCents > 0 ? Math.min(100, (expenseCents / incomeCents) * 100) : 0;
+
+  const nextDate = nextIncome
+    ? new Date(nextIncome.occurs_on).toLocaleDateString('en-MY', { day: 'numeric', month: 'short' })
+    : null;
 
   return (
     <div
@@ -32,7 +47,6 @@ export function CashflowHero({
           : 'bg-[radial-gradient(circle_at_top_right,_#fde2dd,_white_55%)] dark:bg-[radial-gradient(circle_at_top_right,_rgba(216,116,106,0.12),_var(--card)_55%)]',
       )}
     >
-      {/* Top hairline highlight */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/15"
@@ -80,7 +94,6 @@ export function CashflowHero({
           />
         </div>
 
-        {/* Income vs expense breakdown bar */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground">
@@ -103,6 +116,34 @@ export function CashflowHero({
             <p className="text-[11px] text-muted-foreground">
               {Math.round(ratio)}% of income spent
             </p>
+          )}
+        </div>
+
+        {/* Next income / salary countdown */}
+        <div className="pt-4 border-t border-border/40">
+          {nextIncome ? (
+            <div className="flex items-center gap-2.5">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-white/70 backdrop-blur-md text-[color:var(--bronze-700)] ring-1 ring-[color:var(--bronze-200)] dark:bg-white/5 dark:text-[color:var(--bronze-300)] dark:ring-white/10 shrink-0">
+                <CalendarClock className="size-4" strokeWidth={2} />
+              </div>
+              <p className="text-sm text-muted-foreground min-w-0 truncate">
+                <span className="font-medium text-foreground">{nextIncome.description}</span>{' '}
+                ({formatCentsAsMyr(nextIncome.amount_cents)}) {describeDays(nextIncome.days_until)}
+                <span className="text-muted-foreground"> · {nextDate}</span>
+              </p>
+            </div>
+          ) : (
+            <Link
+              href="/app/recurring/new"
+              className="group/cta flex items-center gap-2.5 text-sm hover:text-foreground transition-colors"
+            >
+              <div className="flex size-8 items-center justify-center rounded-lg bg-white/70 backdrop-blur-md text-[color:var(--bronze-700)] ring-1 ring-[color:var(--bronze-200)] dark:bg-white/5 dark:text-[color:var(--bronze-300)] dark:ring-white/10 shrink-0 transition-transform duration-200 group-hover/cta:scale-110">
+                <Plus className="size-4" strokeWidth={2.25} />
+              </div>
+              <span className="text-muted-foreground group-hover/cta:text-foreground">
+                Set up your salary as a recurring income →
+              </span>
+            </Link>
           )}
         </div>
       </div>
