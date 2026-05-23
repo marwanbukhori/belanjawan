@@ -1,0 +1,49 @@
+# Brainstorming workspace (mockups, server state — not source of truth)
+.superpowers/
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Build output
+.next/
+out/
+build/
+dist/
+
+# Environment
+.env
+.env*.local
+.env.development
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# Misc
+*.tsbuildinfo
+next-env.d.ts
