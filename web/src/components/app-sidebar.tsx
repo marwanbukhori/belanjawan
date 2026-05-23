@@ -11,6 +11,7 @@ import {
   Target,
   Settings2,
   Receipt,
+  HelpCircle,
 } from "lucide-react"
 
 import { NavUser } from "@/components/nav-user"
@@ -45,6 +46,7 @@ const navGroups = [
     label: "System",
     items: [
       { href: "/app/settings", label: "Settings", icon: Settings2 },
+      { href: "/app/faq", label: "Help & FAQ", icon: HelpCircle },
     ],
   },
 ] as const

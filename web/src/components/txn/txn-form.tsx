@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
+import { CategoryIcon } from '@/components/category-icon';
 
 type Account = { id: string; name: string; kind: string };
 type Category = { id: string; name: string; kind: string; icon: string | null };
@@ -84,7 +85,10 @@ export function TxnForm({ accounts, categories }: { accounts: Account[]; categor
           <SelectContent>
             {filteredCategories.map((c) => (
               <SelectItem key={c.id} value={c.id}>
-                {c.icon ? `${c.icon}  ` : ''}{c.name}
+                <div className="flex items-center gap-2">
+                  <CategoryIcon name={c.icon} size="sm" />
+                  <span>{c.name}</span>
+                </div>
               </SelectItem>
             ))}
           </SelectContent>

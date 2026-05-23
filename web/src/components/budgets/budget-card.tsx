@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatCentsAsMyr } from '@/lib/money';
 import type { BudgetWithProgress } from '@/lib/budgets/queries';
+import { CategoryIcon } from '@/components/category-icon';
 
 export function BudgetCard({ b }: { b: BudgetWithProgress }) {
   const pct = b.amount_cents > 0 ? Math.min(100, (b.spent_cents / b.amount_cents) * 100) : 0;
@@ -13,7 +14,7 @@ export function BudgetCard({ b }: { b: BudgetWithProgress }) {
       <div className="rounded-3xl bg-surface-soft p-6 space-y-3 hover:shadow-[0_2px_12px_rgba(28,22,16,0.05)] transition-shadow">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-lg shrink-0">{b.category?.icon ?? '📊'}</span>
+            <CategoryIcon name={b.category?.icon} size="md" />
             <span className="font-medium truncate">{label}</span>
             {b.member && (
               <span className="text-xs text-muted-foreground truncate">· {b.member.display_name}</span>

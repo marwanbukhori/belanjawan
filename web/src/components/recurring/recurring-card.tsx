@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { formatCentsAsMyr } from '@/lib/money';
 import type { RecurringRuleRow } from '@/lib/recurring/queries';
 import { Badge } from '@/components/ui/badge';
+import { CategoryIcon } from '@/components/category-icon';
 
 const cadenceLabel: Record<RecurringRuleRow['cadence'], string> = {
   daily: 'day',
@@ -23,7 +24,7 @@ export function RecurringCard({ r }: { r: RecurringRuleRow }) {
       <div className="rounded-3xl bg-surface-soft p-6 space-y-2 hover:shadow-[0_2px_12px_rgba(28,22,16,0.05)] transition-shadow">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-lg shrink-0">{r.category?.icon ?? '🔁'}</span>
+            <CategoryIcon name={r.category?.icon} size="md" />
             <p className="font-medium truncate">{r.description || (r.category?.name ?? 'Recurring')}</p>
           </div>
           <span className={isCredit ? 'text-emerald-400 font-medium tabular-nums shrink-0' : 'font-medium tabular-nums shrink-0'}>

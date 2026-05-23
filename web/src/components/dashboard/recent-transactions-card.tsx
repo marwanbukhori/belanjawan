@@ -3,13 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatCentsAsMyr } from '@/lib/money';
 import { listTransactionsForCurrentHousehold, type TransactionRow } from '@/lib/transactions/queries';
+import { CategoryIcon } from '@/components/category-icon';
 
 function MobileRow({ r }: { r: TransactionRow }) {
   const isCredit = r.direction === 'credit';
   return (
     <li className="flex items-center justify-between gap-3 px-4 py-3">
       <div className="flex items-center gap-3 min-w-0">
-        <span className="text-xl shrink-0">{r.category?.icon ?? '💸'}</span>
+        <CategoryIcon name={r.category?.icon} size="sm" />
         <div className="min-w-0">
           <p className="font-medium truncate">{r.description || (r.category?.name ?? 'Untitled')}</p>
           <p className="text-xs text-muted-foreground truncate">
@@ -62,7 +63,7 @@ export async function RecentTransactionsCard() {
                       <TableRow key={r.id}>
                         <TableCell className="font-medium">
                           <span className="inline-flex items-center gap-2">
-                            <span>{r.category?.icon ?? '💸'}</span>
+                            <CategoryIcon name={r.category?.icon} size="sm" />
                             <span>{r.category?.name ?? '—'}</span>
                           </span>
                         </TableCell>

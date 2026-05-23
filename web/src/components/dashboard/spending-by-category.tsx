@@ -1,5 +1,6 @@
 import { formatCentsAsMyr } from '@/lib/money';
 import type { CategorySlice } from '@/lib/dashboard/queries';
+import { CategoryIcon } from '@/components/category-icon';
 
 export function SpendingByCategory({ data }: { data: CategorySlice[] }) {
   if (data.length === 0) {
@@ -20,7 +21,7 @@ export function SpendingByCategory({ data }: { data: CategorySlice[] }) {
             <li key={d.category_id ?? `i-${i}`} className="p-6 md:px-8 space-y-3">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  {d.icon && <span className="text-xl shrink-0">{d.icon}</span>}
+                  <CategoryIcon name={d.icon} size="md" />
                   <p className="font-medium truncate text-foreground">{d.name}</p>
                 </div>
                 <p className="font-semibold tabular-nums shrink-0">{formatCentsAsMyr(d.amount_cents)}</p>

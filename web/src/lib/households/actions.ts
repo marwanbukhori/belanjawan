@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 
 export async function createHouseholdAction(formData: FormData) {
@@ -86,4 +87,31 @@ export async function joinHouseholdAction(formData: FormData) {
     .eq('id', user.id);
 
   redirect('/app');
+}
+
+export async function renameHouseholdAction(formData: FormData) {
+  const name = String(formData.get('name') ?? '').trim();
+  if (!name) return { error: 'Household name is required.' };
+  if (name.length > 80) return { error: 'Household name too long.' };
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/auth/sign-in');
+
+  // Find the user's current household (owner-checked via RLS)
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('default_household_id')
+    .eq('id', user.id)
+    .single();
+  if (!profile?.default_household_id) return { error: 'No active household.' };
+
+  const { error } = await supabase
+    .from('households')
+    .update({ name })
+    .eq('id', profile.default_household_id);
+  if (error) return { error: error.message };
+
+  revalidatePath('/app/settings');
+  revalidatePath('/app');
 }

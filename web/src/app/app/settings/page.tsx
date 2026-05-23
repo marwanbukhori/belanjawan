@@ -6,6 +6,7 @@ import { getCurrentHousehold } from '@/lib/households/queries';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/shell/page-header';
 import { cn } from '@/lib/utils';
+import { RenameHouseholdForm } from '@/components/settings/rename-household-form';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,6 +44,14 @@ export default async function SettingsPage() {
           </div>
         </section>
 
+        {/* Household rename */}
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold tracking-tight">Household</h2>
+          <div className="rounded-3xl bg-surface-soft p-6 md:p-8">
+            <RenameHouseholdForm initialName={household?.name ?? ''} />
+          </div>
+        </section>
+
         {/* Setup wizard — re-enterable */}
         <section className="space-y-4">
           <div>
@@ -75,6 +84,16 @@ export default async function SettingsPage() {
               Sign out
             </Button>
           </form>
+        </section>
+
+        {/* FAQ link */}
+        <section>
+          <Link
+            href="/app/faq"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[color:var(--bronze-700)] dark:text-[color:var(--bronze-300)] hover:underline"
+          >
+            Read the FAQ <span aria-hidden>›</span>
+          </Link>
         </section>
       </div>
     </main>
