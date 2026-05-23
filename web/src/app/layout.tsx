@@ -34,7 +34,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          themes={["light", "dark", "bronze", "system"]}
+          disableTransitionOnChange
+        >
           <TooltipProvider>
             {children}
           </TooltipProvider>

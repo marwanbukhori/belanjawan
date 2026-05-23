@@ -23,6 +23,7 @@ import {
   Sun,
   Moon,
   Monitor,
+  Gem,
   LogOutIcon,
   MoreHorizontal,
 } from 'lucide-react';
@@ -114,7 +115,7 @@ export function MobileMoreSheet({
 
         <div className="px-4 py-3 space-y-2">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">Theme</p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <Button
               type="button"
               variant={currentTheme === 'light' ? 'default' : 'outline'}
@@ -132,6 +133,15 @@ export function MobileMoreSheet({
               className="justify-center"
             >
               <Moon className="size-4 mr-1.5" /> Dark
+            </Button>
+            <Button
+              type="button"
+              variant={currentTheme === 'bronze' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setTheme('bronze')}
+              className="justify-center"
+            >
+              <Gem className="size-4 mr-1.5" /> Bronze
             </Button>
             <Button
               type="button"

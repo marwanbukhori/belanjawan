@@ -24,7 +24,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { ChevronsUpDownIcon, LogOutIcon, Moon, Monitor, Sun } from "lucide-react"
+import { ChevronsUpDownIcon, LogOutIcon, Moon, Monitor, Sun, Gem } from "lucide-react"
 import { useTheme } from "next-themes"
 import { signOutAction } from "@/lib/auth/sign-out-action"
 
@@ -89,6 +89,9 @@ export function NavUser({ userEmail }: { userEmail: string }) {
                   </DropdownMenuRadioItem>
                   <DropdownMenuRadioItem value="dark">
                     <Moon className="size-4 mr-2" /> Dark
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="bronze">
+                    <Gem className="size-4 mr-2" /> Bronze
                   </DropdownMenuRadioItem>
                   <DropdownMenuRadioItem value="system">
                     <Monitor className="size-4 mr-2" /> System

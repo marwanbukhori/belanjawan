@@ -130,6 +130,62 @@
   --surface-soft: #1a1816;
 }
 
+/* ---------------------------------------------------------------------
+ * Bronze theme — third variant inspired by BMW Individual Platinum
+ * Bronze. Warm dark base, cream foreground, bronze accent.
+ * Activated via next-themes attribute="class" → <html class="bronze">.
+ * ------------------------------------------------------------------- */
+.bronze {
+  --background: #1c1612;          /* deep warm graphite */
+  --foreground: #ede0c7;          /* warm cream */
+
+  --card: #2b211a;                /* raised warm panel */
+  --card-foreground: #ede0c7;
+  --popover: #2b211a;
+  --popover-foreground: #ede0c7;
+
+  --primary: var(--bronze-300);   /* bright pop on dark warm */
+  --primary-foreground: #1c1612;
+
+  --secondary: #2b211a;
+  --secondary-foreground: #ede0c7;
+  --muted: #251d16;
+  --muted-foreground: #a8957a;
+  --accent: #2b211a;
+  --accent-foreground: #ede0c7;
+
+  --destructive: #e08a7e;
+  --destructive-foreground: #1c1612;
+
+  --border: oklch(1 0 0 / 7%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: var(--bronze-400);
+
+  --chart-1: var(--bronze-700);
+  --chart-2: var(--bronze-600);
+  --chart-3: var(--bronze-500);
+  --chart-4: var(--bronze-400);
+  --chart-5: var(--bronze-200);
+
+  --sidebar: #1f180f;             /* deeper than bg, almost espresso */
+  --sidebar-foreground: #ede0c7;
+  --sidebar-primary: var(--bronze-300);
+  --sidebar-primary-foreground: #1c1612;
+  --sidebar-accent: #2b211a;
+  --sidebar-accent-foreground: var(--bronze-200);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: var(--bronze-400);
+
+  /* Warm-tinted shadows */
+  --shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-elev-2: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --shadow-elev-3: 0 2px 4px rgba(0, 0, 0, 0.55), 0 16px 32px -16px rgba(0, 0, 0, 0.85);
+  --shadow-bronze: 0 8px 24px -10px rgba(206, 182, 146, 0.4);
+
+  /* Soft warm card surface */
+  --surface-soft: #251c15;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
