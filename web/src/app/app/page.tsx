@@ -32,7 +32,7 @@ export default async function DashboardPage() {
     <main>
       <PageHeader title="Belanjawan." />
 
-      <div className="px-4 md:px-6 py-6 md:py-12 space-y-12 md:space-y-16">
+      <div className="px-6 md:px-10 py-6 md:py-12 space-y-12 md:space-y-16">
 
         {/* SECTION 1 — Above the fold: Cashflow status + Quick actions */}
         <section>

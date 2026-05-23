@@ -71,7 +71,7 @@ export function PageHeader({
           )}
         />
 
-        <div className="relative px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-3">
+        <div className="relative px-6 md:px-10 py-3 md:py-4 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-xl md:text-2xl font-semibold tracking-tight truncate">
               {title}
