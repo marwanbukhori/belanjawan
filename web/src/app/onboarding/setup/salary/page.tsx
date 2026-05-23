@@ -27,6 +27,9 @@ export default async function OnboardingSalaryPage() {
         <div className="rounded-3xl bg-surface-soft p-6 md:p-8 max-w-md">
           <SalaryForm defaultPayday={defaultPayday} />
         </div>
+        <p className="text-xs text-muted-foreground">
+          You can edit, pause, or delete this anytime under <span className="font-medium text-foreground/80">Recurring</span> in the sidebar.
+        </p>
       </div>
     </main>
   );

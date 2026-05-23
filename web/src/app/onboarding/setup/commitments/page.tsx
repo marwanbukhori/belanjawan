@@ -37,6 +37,9 @@ export default async function OnboardingCommitmentsPage() {
             defaultDay={defaultDay}
           />
         </div>
+        <p className="text-xs text-muted-foreground">
+          All of these become editable any time under <span className="font-medium text-foreground/80">Recurring</span> — pause when you cancel a subscription, tweak the amount when a bill changes.
+        </p>
       </div>
     </main>
   );
