@@ -86,17 +86,10 @@ export default async function DashboardPage() {
             nextIncome={nextIncome}
           />
 
-          {/* Luxurious bronze emblem divider between cashflow and actions */}
-          <div className="my-8 md:my-10">
-            <SectionDivider />
-          </div>
-
-          {/* Quick actions live in the same section so the first viewport
-              answers both "how am I doing?" and "what can I do next?" */}
-          <div>
-            <h3 className="mb-4 text-sm font-medium text-muted-foreground">
-              Quick actions
-            </h3>
+          {/* Quick actions live in the same section. The divider sits
+              inline with the label — emblem trails to the right. */}
+          <div className="mt-8 md:mt-10 space-y-5">
+            <SectionDivider label="Quick actions" />
             <QuickActions />
           </div>
         </section>
